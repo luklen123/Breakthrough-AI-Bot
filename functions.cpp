@@ -350,10 +350,18 @@ int decode(string idx){
     return ((idx[0] - 'a') + ((idx[1] - '1') * 8));
 }
 
+int contest_decode(const pair<int,int>& x){
+    return x.second * 8 + x.first;
+}
+
 string encode(int pos){
     char n = ((pos / 8) + '1');
     char l = ((pos % 8) + 'a');
     return string(1, l) + string(1, n);
+}
+
+pair<int,int> contest_encode(int pos){
+    return {(pos % 8), (pos / 8)};
 }
 
 bool validate_move(const GameState& state, const Move& move){

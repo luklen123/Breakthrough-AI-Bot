@@ -2,6 +2,6 @@ LenartLista2
 venv/
 .vscode/
 Raport.pdf
-.exe
+*.exe
 game.dSYM
 bits/
