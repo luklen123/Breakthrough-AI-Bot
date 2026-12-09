@@ -5,3 +5,4 @@ Raport.pdf
 *.exe
 game.dSYM
 bits/
+bin/
