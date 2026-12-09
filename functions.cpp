@@ -2,13 +2,11 @@
 #include "structures.cpp"
 using namespace std;
 
-#define MAX_DEPTH 7
-#define INFINITY_VAL 1000000000
 
-// index 0 is bottom left corner
-// index 63 is top right corner
+constexpr int INFINITY_VAL = 1000000000;
+int max_depth = 7;
+uint64_t visited_nodes = 0;
 
-int visited_nodes;
 
 void print_board(const GameState& state, Move last_move){
     if(state.turn == 0){
@@ -60,9 +58,11 @@ bool is_game_over(const GameState& state){
     uint64_t row_1 = 0x00000000000000FFULL;
     uint64_t row_8 = 0xFF00000000000000ULL;
 
-    if(state.pieces[0] & row_8) return true;
+    // checking if piece is in the last row
+    if(state.pieces[0] & row_8) return true; 
     if(state.pieces[1] & row_1) return true;
 
+    // checking if every player still has pieces
     if(state.pieces[0] == 0 || state.pieces[1] == 0) return true;
 
     return false;
@@ -88,7 +88,6 @@ vector<Move> generate_possible_moves(const GameState& state){
     // 0 - white, 1 - black
     int player = state.turn;
     int enemy = (state.turn + 1) % 2;
-    int mult = (player == 1 ? 1 : -1);
 
     uint64_t possible_forward_pos = ~(state.pieces[player] | state.pieces[enemy]);
     uint64_t possible_diagonal_pos = ~state.pieces[player];
@@ -131,17 +130,14 @@ vector<Move> generate_possible_moves(const GameState& state){
     return possible_moves;
 }
 
-GameState make_move(const GameState& state, Move& move){
+GameState make_move(const GameState& state, const Move& move){
+    
     // 0 - white, 1 - black 
     GameState new_state = state;
     int player = state.turn;
     int enemy = (player + 1) % 2;
 
-    if(state.pieces[enemy] & (1ULL << move.to)){
-        move.is_beating = true;
-        new_state.pieces[enemy] ^= (1ULL << move.to);
-
-    } else move.is_beating = false;
+    if(state.pieces[enemy] & (1ULL << move.to)) new_state.pieces[enemy] ^= (1ULL << move.to);
 
     new_state.pieces[player] ^= (1ULL << move.from);
     new_state.pieces[player] ^= (1ULL << move.to);
@@ -247,7 +243,7 @@ int minimax(const GameState& state, int depth, int ai_player, bool is_maximizing
         return INFINITY_VAL;
     }
 
-    if(depth == MAX_DEPTH) return evaluate(state, ai_player);
+    if(depth == max_depth) return evaluate(state, ai_player);
 
     vector<Move> possible_move = generate_possible_moves(state);
     int temp = 0;
@@ -277,7 +273,7 @@ int alpha_beta_pruning(const GameState& state, int depth, int ai_player, bool is
         return INFINITY_VAL;
     }
 
-    if(depth == MAX_DEPTH) return evaluate(state, ai_player);
+    if(depth == max_depth) return evaluate(state, ai_player);
 
     vector<Move> possible_moves = generate_possible_moves(state);
 
@@ -303,37 +299,44 @@ int alpha_beta_pruning(const GameState& state, int depth, int ai_player, bool is
     }
 }
 
-Move get_best_move(const GameState& state, int ai_player){
-    auto start_time = chrono::high_resolution_clock::now();
+SearchResult check_moves(const GameState& state, int ai_player, bool use_alpha_beta){
+    vector<Move> possible_moves = generate_possible_moves(state);
+    if(possible_moves.empty()) return {Move(), -INFINITY_VAL, 0};
 
     int best_score = -INFINITY_VAL;
     int best_score_idx = 0;
     visited_nodes = 0;
 
-    vector<Move> possible_moves = generate_possible_moves(state);
-
-    if(possible_moves.empty()) return Move();
-
-    for(int i=0; i<possible_moves.size(); i++){
+    for(size_t i=0; i<possible_moves.size(); i++){
         GameState next_state = make_move(state, possible_moves[i]);
-        int score = alpha_beta_pruning(next_state, 1, ai_player, false, best_score, INFINITY_VAL);
-        //int score = minimax(next_state, 1, ai_player, false);
+
+        int score = 0;
+        if(use_alpha_beta) score = alpha_beta_pruning(next_state, 1, ai_player, false, best_score, INFINITY_VAL);
+        else score = minimax(next_state, 1, ai_player, false);
+
         if(best_score < score){
             best_score = score;
             best_score_idx = i;
         }
-    }
+    }  
 
-    auto end_time = chrono::high_resolution_clock::now();
-    chrono::duration<double, std::milli> duration = end_time - start_time;
+    return {possible_moves[best_score_idx], best_score, visited_nodes};
+}
+
+Move get_best_move(const GameState& state, int ai_player, bool use_alpha_beta = true){
+    
+    auto start = chrono::steady_clock::now();
+    auto [best_move, best_score, nodes] = check_moves(state, ai_player, use_alpha_beta);
+    chrono::duration<double, milli> elapsed = chrono::steady_clock::now() - start;
 
     cerr << "--------------------------------------\n";
     cerr << "AI info:\n";
-    cerr << "Odwiedzone wezly: " << visited_nodes << "\n";
-    cerr << "Czas: " << duration.count() << " ms\n";
+    cerr << "Visited nodes: " << nodes << "\n";
+    cerr << "Score: " << best_score << "\n";
+    cerr << "Time: " << elapsed.count() << " ms\n";
     cerr << "--------------------------------------\n";
 
-    return possible_moves[best_score_idx];
+    return best_move;
 }
 
 GameState init_board(){
