@@ -1,4 +1,4 @@
-#include "bits/stdc++.h"
+#include <cstdint>
 
 struct Move {
     uint8_t from = 255;

@@ -1,7 +1,14 @@
-#include "bits/stdc++.h"
+#include <algorithm>
+#include <chrono>
+#include <cstdint> 
+#include <fstream>
+#include <iostream>    
+#include <random>      
+#include <string>
+#include <utility>     
+#include <vector>
 #include "structures.cpp"
 using namespace std;
-
 
 constexpr int INFINITY_VAL = 1000000000;
 int max_depth = 7;

@@ -1,4 +1,5 @@
-#include "bits/stdc++.h"
+#include <iostream>
+#include <string>
 #include "functions.cpp"
 using namespace std;
 
@@ -62,6 +63,7 @@ void contest_bot_mode(){
     // taking game details
     int width, height, player_id;
     if(!(cin >> width >> height >> player_id)) return;
+    int ai_player = player_id;
 
     GameState state = init_board();
 

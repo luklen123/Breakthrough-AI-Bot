@@ -1,4 +1,5 @@
-#include "bits/stdc++.h"
+#include <iostream>
+#include <string>
 #include "game.cpp"
 using namespace std;
 
