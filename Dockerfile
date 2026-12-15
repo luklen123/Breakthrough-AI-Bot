@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN g++ -03 constest_main.cpp -o breakthrough_bot
+RUN g++ -O3 -std=c++17 contest_main.cpp -o breakthrough_bot
 
 FROM debian:stable-slim
 

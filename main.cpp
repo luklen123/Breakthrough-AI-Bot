@@ -15,7 +15,7 @@ int main(int argc, char* argv[]){
         int ai_player = (side == "W") ? 0 : 1;
         start_bot_mode(ai_player);
     } else {
-        cout << "Nieznane argumenty. Wpisz: ./program bot [W/B]\n";
+        cout << "Unknown arguments. Type: ./program bot [W/B]\n";
     }
     return 0;
 }
