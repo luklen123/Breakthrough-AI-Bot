@@ -1,0 +1,21 @@
+name: build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build game
+        run: g++ -O3 -std=c++17 -Wall -Wextra main.cpp -o breakthrough
+
+      - name: Build contest bot
+        run: g++ -O3 -std=c++17 -Wall -Wextra contest_main.cpp -o breakthrough_bot
+
+      - name: Build position generator
+        run: g++ -O3 -std=c++17 -Wall -Wextra gen_positions.cpp -o gen_positions
+
+      - name: Build Docker image
+        run: docker build -t breakthrough-bot .
