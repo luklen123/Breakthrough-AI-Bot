@@ -3,7 +3,7 @@
 import subprocess
 import sys
 
-BINARY = sys.argv[1] if len(sys.argv) > 1 else "./breakthrough"
+BINARY = sys.argv[1] if len(sys.argv) > 1 else "./bin/breakthrough"
 
 
 def start_bot(side: str) -> subprocess.Popen:
