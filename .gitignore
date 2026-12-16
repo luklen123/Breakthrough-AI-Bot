@@ -1,8 +1,5 @@
-LenartLista2
-venv/
 .vscode/
-Raport.pdf
-*.exe
-game.dSYM
-bits/
 bin/
+.DS_Store
+*.dSYM/
+__pycache__/
