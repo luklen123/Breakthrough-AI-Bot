@@ -17,5 +17,8 @@ jobs:
       - name: Build position generator
         run: g++ -O3 -std=c++17 -Wall -Wextra gen_positions.cpp -o gen_positions
 
+      - name: Build benchmark
+        run: g++ -O3 -std=c++17 -Wall -Wextra bench.cpp -o bench
+
       - name: Build Docker image
         run: docker build -t breakthrough-bot .
