@@ -40,10 +40,10 @@ docker build -t breakthrough-bot .
 
 | Command | What it does |
 |---|---|
-| `./breakthrough` | Interactive game: choose `W` (you play White), `B` (you play Black) or `N` (bot vs bot) |
-| `./breakthrough bot W` / `bot B` | Bot reads the opponent's moves from stdin and writes its own to stdout, e.g. `c2 c3` |
+| `./bin/breakthrough` | Interactive game: choose `W` (you play White), `B` (you play Black) or `N` (bot vs bot) |
+| `./bin/breakthrough bot W` / `bot B` | Bot reads the opponent's moves from stdin and writes its own to stdout, e.g. `c2 c3` |
 | `python3 judge.py [binary]` | Runs two `bot` processes against each other and prints the game and the winner (default binary: `./breakthrough`) |
-| `./breakthrough_bot` | Same engine behind the course referee protocol (board size and player id on stdin, coordinates as `x y` pairs) |
+| `./bin/breakthrough_bot` | Same engine behind the course referee protocol (board size and player id on stdin, coordinates as `x y` pairs) |
 
 The engine prints the number of visited nodes and the time per move to stderr.
 
